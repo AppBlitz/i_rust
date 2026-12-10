@@ -11,7 +11,9 @@ async fn main() -> Result<()> {
         OperatingSystem::Linux => {
             install_rust(contruct_data_linux_struct(operating_system)?);
         }
-        _ => println!(""),
+        OperatingSystem::MacOS => {}
+        OperatingSystem::Windows => {}
+        OperatingSystem::Unknown => println!("The operating system no recongnise"),
     }
     Ok(())
 }

@@ -43,3 +43,13 @@ pub fn install_tools_of_rust() -> Result<()> {
         .status()?;
     Ok(())
 }
+
+pub fn instllation_rust_analyzer_with_curl() {
+    run_command(
+        "sh",
+        &[
+            "-c",
+            "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y",
+        ],
+    );
+}

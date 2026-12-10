@@ -1,8 +1,8 @@
 use crate::system::{
     linux::{
         commands::{
-            install_packages, install_tools_of_rust, run_command, verificatio_package_installed,
-            verification_compilator_c,
+            install_packages, install_tools_of_rust, instllation_rust_analyzer_with_curl,
+            run_command, verificatio_package_installed, verification_compilator_c,
         },
         verification_distribution::verification_shell,
     },
@@ -31,45 +31,38 @@ fn install_rust_in_linux(information_system: &SystemInformation) {
         run_command("rustup", &["update"]);
     } else {
         println!("Installing rustup");
-        run_command(
-            "sh",
-            &[
-                "-c",
-                "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y",
-            ],
-        );
+        instllation_rust_analyzer_with_curl();
+        let _ = verification_shell();
+        println!("Installing rust-analyzer and rust-src...");
+        let _ = install_tools_of_rust();
     }
 
-    let _ = verification_shell();
-    println!("Installing rust-analyzer and rust-src...");
-    let _ = install_tools_of_rust();
-}
-
-fn install_deps_linux(linux_distribution: &LinuxDistro, need_cc: bool, need_curl: bool) {
-    match linux_distribution {
-        LinuxDistro::Arch => {
-            let mut args = vec!["pacman", "-S", "--needed", "--noconfirm"];
-            if need_cc {
-                args.push("base-devel");
+    fn install_deps_linux(linux_distribution: &LinuxDistro, need_cc: bool, need_curl: bool) {
+        match linux_distribution {
+            LinuxDistro::Arch => {
+                let mut args = vec!["pacman", "-S", "--needed", "--noconfirm"];
+                if need_cc {
+                    args.push("base-devel");
+                }
+                if need_curl {
+                    args.push("curl");
+                }
+                args.extend(["gdb", "lldb", "pkgconf", "binutils"]);
+                install_packages("sudo", &args);
             }
-            if need_curl {
-                args.push("curl");
+            LinuxDistro::Fedora => {
+                let mut args = vec!["dnf", "install"];
+                if need_cc {
+                    args.push("base-devel");
+                }
+                if need_curl {
+                    args.push("curl");
+                }
+                args.extend(["gdb", "lldb", "pkgconf-pkg-config", "binutils"]);
+                install_packages("sudo", &args);
             }
-            args.extend(["gdb", "lldb", "pkgconf", "binutils"]);
-            install_packages("sudo", &args);
+            _ => print!(""),
         }
-        LinuxDistro::Fedora => {
-            let mut args = vec!["dnf", "install"];
-            if need_cc {
-                args.push("base-devel");
-            }
-            if need_curl {
-                args.push("curl");
-            }
-            args.extend(["gdb", "lldb", "pkgconf-pkg-config", "binutils"]);
-            install_packages("sudo", &args);
-        }
-        _ => print!(""),
     }
 }
 fn install_rust_in_windows() {}
