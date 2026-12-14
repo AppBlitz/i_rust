@@ -32,7 +32,7 @@ pub fn run_command(commands: &str, args: &[&str]) {
 
 pub fn install_tools_of_rust() -> Result<()> {
     Command::new("rustup")
-        .args(&[
+        .args([
             "component",
             "add",
             "rustfmt",

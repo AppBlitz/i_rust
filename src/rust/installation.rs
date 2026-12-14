@@ -61,7 +61,11 @@ fn install_rust_in_linux(information_system: &SystemInformation) {
                 args.extend(["gdb", "lldb", "pkgconf-pkg-config", "binutils"]);
                 install_packages("sudo", &args);
             }
-            _ => print!(""),
+            LinuxDistro::Ubuntu => {
+                let mut args = vec!["apt", "install"];
+                args.extend([""]);
+            }
+            LinuxDistro::Unknown => print!("The distro of linux does not recognise"),
         }
     }
 }
